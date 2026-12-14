@@ -5,14 +5,14 @@ const taskRoutes = require("./routes/taskRoutes");
 
 app.use(cors());
 app.use(express.json());
-const PORT = 3000;
 
-app.use("/tasks", taskRoutes);
-
+// Routes
 app.get("/", (req, res) => {
   res.send("Task Management API");
 });
+app.use("/tasks", taskRoutes);
 
-app.listen(PORT, () => {
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server berjalan pada port ${PORT}`);
 });
